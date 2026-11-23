@@ -26,7 +26,8 @@ luci-i18n-airconnect-zh-cn
 luci-i18n-filemanager-zh-cn
 luci-i18n-partexp-zh-cn
 luci-i18n-ddns-go-zh-cn 
-luci-i18n-vlmcsd-zh-cn 
+luci-i18n-vlmcsd-zh-cn
+luci-i18n-mosdns-zh-cn
 
 # Proxy & eBPF
 luci-app-homeproxy
