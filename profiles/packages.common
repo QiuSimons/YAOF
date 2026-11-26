@@ -55,7 +55,6 @@ luci-app-upnp
 luci-app-3cat
 luci-app-airconnect
 luci-app-openclash
-luci-app-localclash
 
 # System & Filesystem
 ethtool
