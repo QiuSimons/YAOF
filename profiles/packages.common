@@ -33,6 +33,7 @@ luci-app-homeproxy
 luci-app-daeuniverse
 vmlinux-btf
 luci-app-flowcone
+luci-app-openclash
 
 # Network & Routing
 luci-app-sqm
