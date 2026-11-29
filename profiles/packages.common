@@ -19,7 +19,6 @@ luci-i18n-bandix-zh-cn
 luci-i18n-arpbind-zh-cn
 luci-i18n-ap-modem-zh-cn
 luci-i18n-zerotier-zh-cn
-luci-i18n-ddns-zh-cn
 luci-i18n-upnp-zh-cn
 luci-i18n-3cat-zh-cn
 luci-i18n-airconnect-zh-cn
@@ -41,19 +40,17 @@ luci-app-natmapt
 luci-app-bandix
 luci-app-arpbind
 luci-app-ap-modem
-ddns-go
-luci-app-ddns-go
-luci-app-mosdns
 
 # VPN & Services
 luci-proto-wireguard
 qrencode
 luci-app-zerotier
-luci-app-ddns
-ddns-scripts-cloudflare
 luci-app-upnp
 luci-app-3cat
 luci-app-airconnect
+ddns-go
+luci-app-ddns-go
+luci-app-mosdns
 
 # System & Filesystem
 ethtool
