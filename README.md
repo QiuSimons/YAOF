@@ -40,6 +40,13 @@
 | **NanoPi R3S** | `rockchip/armv8` | `friendlyarm_nanopi-r3s` | `YAOF-nanopi-r3s-...` |
 | **NanoPi R4S** | `rockchip/armv8` | `friendlyarm_nanopi-r4s` | `YAOF-nanopi-r4s-...` |
 
+### 构建缓存与清理
+
+- GitHub Actions 缓存官方 ImageBuilder 原始压缩包，以运行环境、Target/Subtarget 和完整 OpenWrt 版本精确匹配；R2S / R2C / R3S / R4S 共用 `rockchip/armv8` 缓存，X86 使用独立缓存。首次下载成功后立即保存，后续固件组装失败也可复用。首次并行构建仍可能各自下载，共用缓存从后续运行开始生效。
+- 每轮构建结束后，按 Git ref（分支或标签）和平台仅保留最近创建的一份 IB 缓存，自动删除同组旧缓存；“最新”按缓存创建时间判断，不比较 OpenWrt 版本号。每周一北京时间 09:01 的 Cleaning 流程也会执行，可手动运行 Cleaning 触发。只清理本项目 `ib-v1-` 前缀下已支持平台的缓存。
+- 本地运行也会复用 `.cache/imagebuilder/` 中的压缩包，可通过 `IB_CACHE_DIR` 指定目录；本地缓存不自动清理。每个 Profile 独立解压，避免混入其他设备的构建结果。软件包、软件源索引、宿主机 APT 和已解压构建目录未配置 Actions 缓存。
+- 其他保留策略：固件 Artifact 上传时保留 7 天；每周清理超过 3 天的 Artifact（保留最近 3 份）、超过 3 天的工作流记录，Release 保留最近 20 份并清理对应旧标签。
+
 ### 固件下载
 
 - 选择自己设备对应的固件下载：[Releases](https://github.com/QiuSimons/YAOF/releases)

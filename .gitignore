@@ -1,6 +1,7 @@
 # Build outputs & artifacts
 /build_*/
 /artifact/
+/.cache/
 *.img.gz
 *.sha256
 *.sha256sum

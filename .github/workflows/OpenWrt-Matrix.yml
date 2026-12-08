@@ -27,6 +27,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   setup:
@@ -112,6 +113,25 @@ jobs:
             build-essential zstd curl wget jq file rsync \
             libncurses5-dev zlib1g-dev gawk git gettext libssl-dev xsltproc
 
+      - name: Restore ImageBuilder Archive
+        id: ib-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/imagebuilder/openwrt-imagebuilder-${{ needs.setup.outputs.version }}-${{ matrix.target }}-${{ matrix.subtarget }}.Linux-x86_64.tar.zst
+          key: ib-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.target }}-${{ matrix.subtarget }}-${{ needs.setup.outputs.version }}
+
+      - name: Download ImageBuilder on Cache Miss
+        if: steps.ib-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: bash scripts/download-imagebuilder.sh "${{ matrix.target }}" "${{ matrix.subtarget }}" "${{ needs.setup.outputs.version }}"
+
+      - name: Save ImageBuilder Archive
+        if: steps.ib-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/imagebuilder/openwrt-imagebuilder-${{ needs.setup.outputs.version }}-${{ matrix.target }}-${{ matrix.subtarget }}.Linux-x86_64.tar.zst
+          key: ${{ steps.ib-cache.outputs.cache-primary-key }}
+
       - name: Assemble Firmware via ImageBuilder
         shell: bash
         run: |
@@ -142,3 +162,11 @@ jobs:
           replacesArtifacts: true
           token: ${{ secrets.GITHUB_TOKEN }}
           artifacts: artifact/*.img.gz
+
+  cleanup-cache:
+    needs: build
+    if: always() && !cancelled()
+    permissions:
+      contents: read
+      actions: write
+    uses: ./.github/workflows/Clean-Cache.yml

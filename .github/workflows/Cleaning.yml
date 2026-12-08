@@ -6,6 +6,12 @@ on:
   workflow_dispatch:
 
 jobs:
+  Cleanup-Old-Caches:
+    permissions:
+      contents: read
+      actions: write
+    uses: ./.github/workflows/Clean-Cache.yml
+
   
   Cleanup-Old-Releases:
     runs-on: ubuntu-24.04

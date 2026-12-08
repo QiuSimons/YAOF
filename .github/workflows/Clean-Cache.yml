@@ -1,0 +1,24 @@
+name: Clean ImageBuilder Cache
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: cleanup-imagebuilder-cache
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Keep Latest ImageBuilder Cache per Platform and Ref
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const cleanup = require('./scripts/clean-cache.cjs');
+            await cleanup({ github, context, core });
