@@ -90,6 +90,19 @@ if [ ! -d "$IB_DIR" ]; then
     tar --zstd -xf "$IB_ARCHIVE" -C "$WORK_DIR"
 fi
 
+patch_imagebuilder_abi_suffix() {
+    local makefile="${IB_DIR}/Makefile"
+    local old="awk -F= '{print \$\$2; exit}'"
+    local new="awk -F= '{split(\$\$2,a); print a[1]; exit}'"
+
+    if grep -qF -- "$old" "$makefile"; then
+        sed -i "s|$old|$new|" "$makefile"
+        log "Patched ImageBuilder Makefile to strip extra apk tags from ABI suffixes"
+    fi
+}
+
+patch_imagebuilder_abi_suffix
+
 mkdir -p "${IB_DIR}/keys"
 KEY_URL="https://qiusimons.github.io/OpenWrt-Add/keys/custom-feed.rsa.pub"
 log "Fetching feed signing key: ${KEY_URL}"
