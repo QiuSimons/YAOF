@@ -93,7 +93,7 @@ fi
 patch_imagebuilder_abi_suffix() {
     local makefile="${IB_DIR}/Makefile"
     local old="awk -F= '{print \$\$2; exit}'"
-    local new="awk -F= '{split(\$\$2,a); print a[1]; exit}'"
+    local new="awk -F= '{split(\$\$2,a,\" \"); print a[1]; exit}'"
 
     if grep -qF -- "$old" "$makefile"; then
         sed -i "s|$old|$new|" "$makefile"
