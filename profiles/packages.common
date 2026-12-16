@@ -26,6 +26,7 @@ luci-i18n-3cat-zh-cn
 luci-i18n-airconnect-zh-cn
 luci-i18n-filemanager-zh-cn
 luci-i18n-partexp-zh-cn
+luci-i18n-vc100-zh-cn
 
 # Proxy & eBPF
 luci-app-homeproxy
@@ -40,6 +41,7 @@ luci-app-natmapt
 luci-app-bandix
 luci-app-arpbind
 luci-app-ap-modem
+luci-app-vc100
 
 # VPN & Services
 luci-proto-wireguard
