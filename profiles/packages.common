@@ -41,6 +41,7 @@ luci-app-ap-modem
 luci-app-appdpi
 luci-app-arpbind
 luci-app-bandix
+luci-app-ecmp-optimizer
 luci-app-natmapt
 luci-app-sqm
 luci-app-vc100
