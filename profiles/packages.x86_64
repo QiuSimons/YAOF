@@ -1,15 +1,15 @@
 # Intel NIC
-kmod-igc
-kmod-igb
 kmod-e1000e
 kmod-i40e
 kmod-iavf
+kmod-igb
+kmod-igc
 kmod-ixgbe
 kmod-ixgbevf
 
 # Realtek NIC
-kmod-r8169
 kmod-r8125
+kmod-r8169
 kmod-usb-net-rtl8152
 r8152-firmware
 
