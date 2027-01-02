@@ -1,0 +1,20 @@
+#!/bin/sh
+
+cat > /etc/firewall.miniupnpd-reload.sh <<'EOF' || exit 1
+/etc/init.d/miniupnpd running 2>/dev/null || exit 0
+
+# fw4 holds its lock during includes. Restart asynchronously and coalesce
+# reloads from the same burst of interface events.
+exec 9>/var/lock/miniupnpd-reload.lock
+flock -n 9 || exit 0
+(
+	sleep 1
+	/etc/init.d/miniupnpd running && /etc/init.d/miniupnpd restart
+) </dev/null >/dev/null 2>&1 &
+EOF
+
+uci batch <<'EOF'
+set firewall.miniupnpd_reload=include
+set firewall.miniupnpd_reload.type=script
+set firewall.miniupnpd_reload.path='/etc/firewall.miniupnpd-reload.sh'
+EOF
