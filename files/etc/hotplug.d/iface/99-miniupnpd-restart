@@ -1,0 +1,15 @@
+#!/bin/sh
+# Restart miniupnpd shortly after a WAN ifup/ifupdate: fw4 reloads on WAN
+# events and recreates the upnp_* nft chains empty, so the old miniupnpd
+# process could no longer add NAT-PMP/UPnP mappings until restarted.
+[ "$ACTION" = "ifup" ] || [ "$ACTION" = "ifupdate" ] || exit 0
+case "$INTERFACE" in
+	wan|wan6|wan_6) ;;
+	*) exit 0 ;;
+esac
+(
+	sleep 6
+	/etc/init.d/miniupnpd restart >/dev/null 2>&1
+	logger -t miniupnpd-watch "restarted miniupnpd after firewall reload ($INTERFACE $ACTION)"
+) >/dev/null 2>&1 &
+exit 0

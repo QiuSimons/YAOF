@@ -1,0 +1,9 @@
+#!/bin/sh
+# Register the fw4 include that re-syncs miniupnpd after every firewall reload.
+if [ -f /etc/config/firewall ] && ! uci -q get firewall.miniupnpd_reload >/dev/null 2>&1; then
+	uci set firewall.miniupnpd_reload=include
+	uci set firewall.miniupnpd_reload.type=script
+	uci set firewall.miniupnpd_reload.path=/etc/firewall.miniupnpd-reload.sh
+	uci commit firewall
+fi
+exit 0
